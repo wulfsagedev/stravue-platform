@@ -105,4 +105,5 @@ addresses. A page that produced nothing is absent, never faked.
 ## License
 
 MIT. This package is a thin client: every capture, pick, comment and
-comparison is made by Stravue's service, behind your API key.
+comparison is made by Stravue's service, behind your API key. The MIT licence
+covers the code. It does not cover the Stravue name or logo.
