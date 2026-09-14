@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "stravue",
   "display_name": "Stravue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Competitor research for AI agents: real competitor pages, side by side on one slide and deck.",
   "long_description": "Give your assistant a question and a few competitors. Stravue finds the pages that answer it, captures them full-page on desktop and phone, drafts comments that quote each page, and lays every competitor side by side on one Comparison Slide and one deck you can hand to a person.\n\nIt is not a screenshot API. The result is the finished comparison: the real pages, at the same scale, with the question as the title.\n\n**How a comparison works**\n\n1. `capture` once per competitor, each with the same `comparison` name.\n2. `get_comparison` until `ready` is true.\n3. `export_comparison_slide` for the one picture, `export_comparison_deck` for the .pptx, or `share_comparison` for one public link.\n\n**Pricing.** A new account's first 3 pages are free. After that, captures use your Stravue plan: Pro is £29 or $39 a month for 60 captures. Cancel anytime, and email support@stravue.com within 7 days of paying for a full refund.\n\n**What it will not do.** Sign in to sites, pass paywalls or human-verification checks, click through flows or submit forms. A page that produced nothing is left out, never faked.",
   "author": {

@@ -26,7 +26,7 @@ const MAX_WAIT_MS = 30 * 60_000;
 /** The ask cap shared with the MCP tools, so one ask works everywhere. */
 const ASK_MAX = 200;
 
-const HELP = `stravue — visual design research from the command line (stravue.com)
+const HELP = `stravue: visual design research from the command line (stravue.com)
 
 Usage:
   stravue capture <site-or-urls...> [options]   start a capture, wait, download the frames
@@ -165,7 +165,7 @@ async function cmdCapture(
     }
     const secs = Math.round((Date.now() - startedAt) / 1000);
     console.log(
-      `still running (${secs}s) — ${capture.frames.length} frame(s) so far`
+      `still running (${secs}s), ${capture.frames.length} frame(s) so far`
     );
     await sleep(POLL_MS);
     capture = await client.getCapture(created.id);

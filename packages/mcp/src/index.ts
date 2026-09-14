@@ -29,7 +29,7 @@ const client = new StravueClient({
   baseUrl: process.env.STRAVUE_BASE_URL,
 });
 
-const server = new McpServer({ name: "stravue", version: "0.2.0" });
+const server = new McpServer({ name: "stravue", version: "0.2.1" });
 registerTools(server, client);
 
 const transport = new StdioServerTransport();

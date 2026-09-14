@@ -1,6 +1,6 @@
 {
   "name": "@stravue/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Competitor research for AI agents: capture your competitors' real pages on desktop and phone, then get them side by side on one Comparison Slide and one deck. Stravue's MCP server.",
   "license": "MIT",
   "type": "module",

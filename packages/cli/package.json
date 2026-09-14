@@ -1,6 +1,6 @@
 {
   "name": "stravue",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "CLI for the Stravue API — start a capture, poll it, download the frames, export the deck.",
   "license": "MIT",
   "type": "module",

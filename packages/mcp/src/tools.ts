@@ -30,7 +30,7 @@ function apiError(err: unknown): ToolResult {
     let hint = "";
     if (err.status === 401) {
       hint =
-        " Check STRAVUE_API_KEY — create a key on the stravue.com account page.";
+        " Check STRAVUE_API_KEY: create a key on the stravue.com account page.";
     } else if (err.status === 429) {
       hint =
         " The limit is 120 requests per key per 5 minutes. Poll less often.";
@@ -52,7 +52,7 @@ function apiError(err: unknown): ToolResult {
 /** One plain status line for a capture, so the agent never has to guess. */
 function statusLine(c: Capture): string {
   if (c.status === "running") {
-    return "Status: running — the capture is still in progress. Frames appear as pages finish. Poll get_capture again in about 15 seconds.";
+    return "Status: running. The capture is still in progress. Frames appear as pages finish. Poll get_capture again in about 15 seconds.";
   }
   if (c.status === "complete" && c.annotating) {
     return "Status: complete, but notes are still being drafted (annotating: true). The frames are final; poll again if you need the drafted notes in the exports.";
@@ -109,7 +109,7 @@ export function registerTools(server: McpServer, client: StravueClient): void {
         "export_comparison_slide and export_comparison_deck: the result is every " +
         "competitor side by side on one slide and one deck, which is the thing to hand " +
         "a person. Two modes: `urls` captures exactly those pages; `site` plus `ask` " +
-        "maps the site and picks the pages. A capture takes MINUTES — this returns an id " +
+        "maps the site and picks the pages. A capture takes MINUTES, so this returns an id " +
         "immediately; poll get_capture. A new account's first captures run on free " +
         "pages, and the response says how many are left. If the site has nothing " +
         "matching the ask the API answers 422 rather than capturing a guess.",
@@ -344,8 +344,8 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     {
       title: "Share a comparison",
       description:
-        "Create one public link to the whole comparison — every competitor as one " +
-        "browsable deck — and return it. The right thing to give a person who does not " +
+        "Create one public link to the whole comparison (every competitor as one " +
+        "browsable deck) and return it. The right thing to give a person who does not " +
         "use Stravue. Every competitor must have finished.",
       inputSchema: {
         id: z.string().describe("The comparison_id."),

@@ -33,7 +33,7 @@ export function frameFileName(
 /** A one-line, honest description of a frame for terminal output. */
 export function frameLine(frame: Frame): string {
   const title = frame.title || frame.url;
-  const why = frame.picked_why ? ` — ${frame.picked_why}` : "";
+  const why = frame.picked_why ? ` (${frame.picked_why})` : "";
   const failure = frame.failure ? ` [${describeFailure(frame.failure)}]` : "";
   return `  ${String(frame.step).padStart(2, " ")}. ${title}${why}${failure}`;
 }
