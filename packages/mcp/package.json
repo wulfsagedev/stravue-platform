@@ -1,0 +1,62 @@
+{
+  "name": "@stravue/mcp",
+  "version": "0.2.0",
+  "description": "Competitor research for AI agents: capture your competitors' real pages on desktop and phone, then get them side by side on one Comparison Slide and one deck. Stravue's MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "stravue-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/index.js', 0o755))\"",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "ai-agent",
+    "claude",
+    "comparison",
+    "competitive-analysis",
+    "competitor-analysis",
+    "competitor-research",
+    "cursor",
+    "design-research",
+    "mcp",
+    "model-context-protocol",
+    "modelcontextprotocol",
+    "pptx",
+    "presentation",
+    "pricing-pages",
+    "screenshots",
+    "stravue",
+    "web-capture"
+  ],
+  "homepage": "https://stravue.com/platform",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wulfsagedev/stravue-platform.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/wulfsagedev/stravue-platform/issues",
+    "email": "support@stravue.com"
+  },
+  "mcpName": "com.stravue/mcp"
+}

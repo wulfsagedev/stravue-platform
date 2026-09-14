@@ -1,0 +1,47 @@
+{
+  "name": "stravue",
+  "version": "0.1.1",
+  "description": "CLI for the Stravue API — start a capture, poll it, download the frames, export the deck.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "stravue": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/index.js', 0o755))\"",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "cli",
+    "competitor-research",
+    "design-research",
+    "screenshot-cli",
+    "screenshots",
+    "stravue",
+    "web-capture"
+  ],
+  "homepage": "https://stravue.com/platform",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wulfsagedev/stravue-platform.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/wulfsagedev/stravue-platform/issues",
+    "email": "support@stravue.com"
+  }
+}
