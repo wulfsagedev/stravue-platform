@@ -2,26 +2,26 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.stravue/mcp",
   "title": "Stravue",
-  "description": "Competitor research for AI agents: real competitor pages, side by side on one slide and deck.",
-  "websiteUrl": "https://stravue.com/platform",
+  "description": "Paused for now. Stravue watches competitors' web pages and emails the before and after.",
+  "websiteUrl": "https://stravue.com",
   "repository": {
     "url": "https://github.com/wulfsagedev/stravue-platform",
     "source": "github",
     "subfolder": "packages/mcp"
   },
-  "version": "0.2.1",
+  "version": "0.2.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@stravue/mcp",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "STRAVUE_API_KEY",
-          "description": "Your Stravue API key, created on your stravue.com account page. A new account's first 3 pages are free.",
+          "description": "Your Stravue API key. No new keys are made while this server is paused.",
           "isRequired": true,
           "isSecret": true,
           "format": "string"

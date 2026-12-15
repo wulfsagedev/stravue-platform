@@ -1,7 +1,7 @@
 {
   "name": "@stravue/mcp",
-  "version": "0.2.1",
-  "description": "Competitor research for AI agents: capture your competitors' real pages on desktop and phone, then get them side by side on one Comparison Slide and one deck. Stravue's MCP server.",
+  "version": "0.2.2",
+  "description": "Paused for now: these capture tools are switched off. Stravue watches competitors' web pages and emails you the before and after when one changes.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -49,7 +49,7 @@
     "stravue",
     "web-capture"
   ],
-  "homepage": "https://stravue.com/platform",
+  "homepage": "https://stravue.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wulfsagedev/stravue-platform.git",

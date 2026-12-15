@@ -1,7 +1,7 @@
 {
   "name": "stravue",
-  "version": "0.1.2",
-  "description": "CLI for the Stravue API — start a capture, poll it, download the frames, export the deck.",
+  "version": "0.1.3",
+  "description": "Paused for now: the capture commands are switched off. Stravue watches competitors' web pages and emails you the before and after when one changes.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -34,7 +34,7 @@
     "stravue",
     "web-capture"
   ],
-  "homepage": "https://stravue.com/platform",
+  "homepage": "https://stravue.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wulfsagedev/stravue-platform.git",

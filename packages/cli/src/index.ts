@@ -8,7 +8,7 @@ import {
   type Frame,
 } from "./api.js";
 import { captureBody, parseArgs } from "./args.js";
-import { frameFileName, frameLine } from "./util.js";
+import { frameFileName, frameLine, printable } from "./util.js";
 
 /**
  * stravue — the Stravue CLI. Three commands over the public API v1:
@@ -26,7 +26,10 @@ const MAX_WAIT_MS = 30 * 60_000;
 /** The ask cap shared with the MCP tools, so one ask works everywhere. */
 const ASK_MAX = 200;
 
-const HELP = `stravue: visual design research from the command line (stravue.com)
+const HELP = `stravue: paused for now. The capture commands below are switched off at
+stravue.com, so each one returns an error. Stravue watches competitors' web
+pages and emails you the before and after when one changes: set that up at
+https://stravue.com.
 
 Usage:
   stravue capture <site-or-urls...> [options]   start a capture, wait, download the frames
@@ -51,8 +54,7 @@ Options:
   --api-key <key>     defaults to $STRAVUE_API_KEY
   --base-url <url>    defaults to $STRAVUE_BASE_URL or https://stravue.com
 
-Keys are created on your stravue.com account page. Captures spend your plan's
-normal allowance; polling is limited to 120 requests per key per 5 minutes.`;
+No new API keys are being made while the capture commands are paused.`;
 
 function fail(message: string): never {
   console.error(message);
@@ -65,7 +67,8 @@ function makeClient(flags: Record<string, string | boolean>): StravueClient {
     process.env.STRAVUE_API_KEY;
   if (!apiKey) {
     fail(
-      "No API key. Create one on your stravue.com account page, then set " +
+      "The capture commands are paused: they are switched off at stravue.com for " +
+        "now, and no new API keys are being made. If you already have a key, set " +
         "STRAVUE_API_KEY or pass --api-key."
     );
   }
@@ -213,7 +216,7 @@ async function cmdStatus(
   const capture = await client.getCapture(id);
   console.log(`id:      ${capture.id}`);
   console.log(`status:  ${capture.status}`);
-  if (capture.ask) console.log(`ask:     ${capture.ask}`);
+  if (capture.ask) console.log(`ask:     ${printable(capture.ask)}`);
   console.log(`created: ${capture.created_at}`);
   if (capture.annotating) {
     console.log("notes:   still being drafted (annotating)");

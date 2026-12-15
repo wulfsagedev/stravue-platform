@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "stravue",
   "display_name": "Stravue",
-  "version": "0.2.1",
-  "description": "Competitor research for AI agents: real competitor pages, side by side on one slide and deck.",
-  "long_description": "Give your assistant a question and a few competitors. Stravue finds the pages that answer it, captures them full-page on desktop and phone, drafts comments that quote each page, and lays every competitor side by side on one Comparison Slide and one deck you can hand to a person.\n\nIt is not a screenshot API. The result is the finished comparison: the real pages, at the same scale, with the question as the title.\n\n**How a comparison works**\n\n1. `capture` once per competitor, each with the same `comparison` name.\n2. `get_comparison` until `ready` is true.\n3. `export_comparison_slide` for the one picture, `export_comparison_deck` for the .pptx, or `share_comparison` for one public link.\n\n**Pricing.** A new account's first 3 pages are free. After that, captures use your Stravue plan: Pro is £29 or $39 a month for 60 captures. Cancel anytime, and email support@stravue.com within 7 days of paying for a full refund.\n\n**What it will not do.** Sign in to sites, pass paywalls or human-verification checks, click through flows or submit forms. A page that produced nothing is left out, never faked.",
+  "version": "0.2.2",
+  "description": "Paused for now. Stravue watches competitors' web pages and emails the before and after.",
+  "long_description": "**Paused for now.** This extension's tools ask Stravue to capture competitors' pages, and that part of Stravue is switched off. Every call returns an error that says so. There is nothing to buy for it, and no new API keys are being made.\n\n**What Stravue does today.** Stravue watches competitors' web pages and emails you the before and after when one changes. You set that up at https://stravue.com. This extension cannot reach it.\n\nThe code stays public under the MIT licence. Questions: support@stravue.com",
   "author": {
     "name": "Stravue",
     "email": "support@stravue.com",
@@ -14,7 +14,7 @@
     "type": "git",
     "url": "https://github.com/wulfsagedev/stravue-platform"
   },
-  "homepage": "https://stravue.com/platform",
+  "homepage": "https://stravue.com",
   "documentation": "https://github.com/wulfsagedev/stravue-platform/tree/main/packages/mcp#readme",
   "support": "https://github.com/wulfsagedev/stravue-platform/issues",
   "icon": "icon.png",
@@ -32,39 +32,39 @@
   "tools": [
     {
       "name": "capture",
-      "description": "Capture one competitor's real pages on desktop and phone, with drafted comments. Add a comparison name to group several competitors."
+      "description": "Paused. Capture one competitor's real pages on desktop and phone, with drafted comments. Add a comparison name to group several competitors."
     },
     {
       "name": "get_capture",
-      "description": "One capture's status, share link and pages, each with why it was picked, and an honest failure word when a site walled the page."
+      "description": "Paused. One capture's status, share link and pages, each with why it was picked, and an honest failure word when a site walled the page."
     },
     {
       "name": "get_comparison",
-      "description": "Every competitor's status in a comparison, and the slide and deck once at least two have finished."
+      "description": "Paused. Every competitor's status in a comparison, and the slide and deck once at least two have finished."
     },
     {
       "name": "export_comparison_slide",
-      "description": "Save the Comparison Slide as a JPEG: every finished competitor, the same section, the same scale, on one slide."
+      "description": "Paused. Save the Comparison Slide as a JPEG: every finished competitor, the same section, the same scale, on one slide."
     },
     {
       "name": "export_comparison_deck",
-      "description": "Save one .pptx deck for the whole comparison, with the Comparison Slide as slide two."
+      "description": "Paused. Save one .pptx deck for the whole comparison, with the Comparison Slide as slide two."
     },
     {
       "name": "share_comparison",
-      "description": "Create one public link to the whole comparison, for a person who does not use Stravue."
+      "description": "Paused. Create one public link to the whole comparison, for a person who does not use Stravue."
     },
     {
       "name": "export_deck",
-      "description": "Save one capture's .pptx deck."
+      "description": "Paused. Save one capture's .pptx deck."
     },
     {
       "name": "export_markdown",
-      "description": "One capture's comments and page text as Markdown, for an agent to read."
+      "description": "Paused. One capture's comments and page text as Markdown, for an agent to read."
     },
     {
       "name": "map_site",
-      "description": "List a site's pages before you choose what to capture."
+      "description": "Paused. List a site's pages before you choose what to capture."
     }
   ],
   "keywords": [
@@ -83,7 +83,7 @@
     "api_key": {
       "type": "string",
       "title": "Stravue API key",
-      "description": "Create a key on your stravue.com account page. It starts with sk_stravue_live_. A new account's first 3 pages are free.",
+      "description": "Your Stravue API key. No new keys are made while this server is paused.",
       "sensitive": true,
       "required": true
     }

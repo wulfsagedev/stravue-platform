@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StravueApiError, StravueClient, type Capture } from "./api.js";
+import { PAUSED } from "./paused.js";
 
 /**
  * The Stravue tools, written for an AI agent caller. Two rules hold in every
@@ -71,12 +72,43 @@ function jsonBlock(value: unknown): string {
   return JSON.stringify(value, null, 2);
 }
 
+/**
+ * What each tool does to the world, for a client that asks before acting. With no
+ * annotations the MCP spec makes a client assume the worst of every tool, so a read
+ * and a public link looked the same. "Read only" here means nothing changes at
+ * Stravue: the export tools write their temporary file on the agent's own machine.
+ */
+const READ_ONLY = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const;
+/** Also reads a third party's site. */
+const READ_ONLY_WEB = { ...READ_ONLY, openWorldHint: true } as const;
+/** Spends the account's allowance and visits third-party sites. Each call is new. */
+const SPENDS_ALLOWANCE = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+  openWorldHint: true,
+} as const;
+/** Makes a whole comparison public to anyone with the link. */
+const PUBLISHES = {
+  readOnlyHint: false,
+  destructiveHint: true,
+  idempotentHint: true,
+  openWorldHint: true,
+} as const;
+
 export function registerTools(server: McpServer, client: StravueClient): void {
   server.registerTool(
     "map_site",
     {
       title: "Map a site's pages",
+      annotations: READ_ONLY_WEB,
       description:
+        PAUSED +
         "List a website's page URLs from its sitemap, navigation, or a browser render. " +
         "Use this to see what exists on a site before deciding what to capture. " +
         "Honest failure fields pass through: `blocked: true` means a bot wall refused " +
@@ -101,7 +133,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "capture",
     {
       title: "Capture a competitor",
+      annotations: SPENDS_ALLOWANCE,
       description:
+        PAUSED +
         "Capture one competitor's real pages for research: Stravue finds the pages that " +
         "answer the ask, shoots them full-page on desktop and phone, and drafts comments " +
         "that quote the page. TO COMPARE SEVERAL COMPETITORS, call this once per " +
@@ -110,9 +144,8 @@ export function registerTools(server: McpServer, client: StravueClient): void {
         "competitor side by side on one slide and one deck, which is the thing to hand " +
         "a person. Two modes: `urls` captures exactly those pages; `site` plus `ask` " +
         "maps the site and picks the pages. A capture takes MINUTES, so this returns an id " +
-        "immediately; poll get_capture. A new account's first captures run on free " +
-        "pages, and the response says how many are left. If the site has nothing " +
-        "matching the ask the API answers 422 rather than capturing a guess.",
+        "immediately; poll get_capture. If the site has nothing matching the ask the API " +
+        "answers 422 rather than capturing a guess.",
       inputSchema: {
         urls: z
           .array(z.string())
@@ -195,7 +228,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "get_capture",
     {
       title: "Get a capture's status and frames",
+      annotations: READ_ONLY,
       description:
+        PAUSED +
         "Fetch a capture by id: status, ask, share_url, and the frames captured so " +
         "far. Each frame has desktop_url/mobile_url (authenticated JPEG endpoints), " +
         "`picked_why` (why the page was picked, when site+ask mode chose it) and an " +
@@ -224,7 +259,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "export_deck",
     {
       title: "Export the deck (.pptx)",
+      annotations: READ_ONLY,
       description:
+        PAUSED +
         "Download a completed capture's presentation-ready PowerPoint deck to a " +
         "temporary file and return the file path. Use after get_capture reports " +
         "status 'complete'.",
@@ -261,7 +298,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "get_comparison",
     {
       title: "Get a comparison",
+      annotations: READ_ONLY,
       description:
+        PAUSED +
         "Fetch a comparison by its comparison_id: every competitor's status, and once " +
         "`ready` is true (at least two competitors finished), the slide and deck. Poll " +
         "this instead of polling each capture.",
@@ -288,7 +327,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "export_comparison_slide",
     {
       title: "Export the Comparison Slide",
+      annotations: READ_ONLY,
       description:
+        PAUSED +
         "Save the Comparison Slide to a temporary JPEG and return its path: every " +
         "finished competitor, the same section, the same scale, on ONE slide, with the " +
         "ask as its title. This is the single most useful artefact to show a person. " +
@@ -316,7 +357,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "export_comparison_deck",
     {
       title: "Export the comparison deck (.pptx)",
+      annotations: READ_ONLY,
       description:
+        PAUSED +
         "Save one PowerPoint deck for the whole comparison and return its path: a " +
         "cover, the Comparison Slide as slide two, then each competitor's annotated " +
         "slides. The same deck the Stravue app exports.",
@@ -343,7 +386,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "share_comparison",
     {
       title: "Share a comparison",
+      annotations: PUBLISHES,
       description:
+        PAUSED +
         "Create one public link to the whole comparison (every competitor as one " +
         "browsable deck) and return it. The right thing to give a person who does not " +
         "use Stravue. Every competitor must have finished.",
@@ -367,7 +412,9 @@ export function registerTools(server: McpServer, client: StravueClient): void {
     "export_markdown",
     {
       title: "Export the Markdown notes",
+      annotations: READ_ONLY,
       description:
+        PAUSED +
         "Fetch a capture's machine-oriented Markdown export (ask, captions, comments " +
         "and page text) and return it inline. The right export for reading a capture's " +
         "content as an agent.",
